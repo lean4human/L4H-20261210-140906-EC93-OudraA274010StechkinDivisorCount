@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-140906-EC93-OudraA274010StechkinDivisorCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a(n)$ be the number of integers $m$ with $2\\le m\\le n$ such that $m-1$ divides $\\left\\lfloor \\frac{n(m-1)}{m}\\right\\rfloor$. Write $\\tau(k)$ for the number of positive divisors of a positive integer $k$. Prove that for every integer $n\\ge 2$, $$a(n)=\\tau(n)+\\tau(n-1)-2.$$",
+          "title": "Oudra’s divisor-count conjecture for the Boris Stechkin function (OEIS A274010)",
+          "value": "The formula expresses each term from index two onward using the divisor counts of two consecutive integers."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $a(n)$ 为满足 $2\\le m\\le n$ 且 $m-1$ 整除 $\\left\\lfloor \\frac{n(m-1)}{m}\\right\\rfloor$ 的整数 $m$ 的个数。对正整数 $k$，记 $\\tau(k)$ 为 $k$ 的正约数个数。证明对每个整数 $n\\ge 2$ 都有 $$a(n)=\\tau(n)+\\tau(n-1)-2.$$",
+          "title": "Oudra 关于鲍里斯·斯捷奇金函数的约数个数公式猜想（OEIS A274010）",
+          "value": "公式用两个相邻整数的正约数个数表示该数列从下标 2 起的每一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ridouane Oudra"
+        ],
+        "locator": "A274010, FORMULA (%F), the conjecture signed by Ridouane Oudra on 28 February 2020. The sequence heading (%N) defines the Boris Stechkin function.",
+        "path": "README.md",
+        "prior_credit": "Robert Israel contributed the OEIS entry in 2016. Ridouane Oudra posed the formula as a conjecture on 28 February 2020. TrureTuring’s cited Lean theorem proves the equivalent addition form for all natural numbers n ≥ 2.",
+        "revision": "2946c29e9f83185ca344fd88334d1fd787b17c50",
+        "sha256": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d"
+      },
+      "state": "preparing",
+      "target_digest": "4c22825c138862596e6455c034d3ead6fc93823b23d322deadd1e5e488f9f0ed"
+    }
+  }
 }
