@@ -24,6 +24,30 @@
           "value": "公式用两个相邻整数的正约数个数表示该数列从下标 2 起的每一项。"
         }
       },
+      "review": {
+        "boundary_cases": "The conjecture starts at n=2, when m=2 is the sole candidate and the quotient is one. The positive divisor counts are two and one, so the equation holds at that endpoint. For n=0 or n=1 the defining interval is empty and the formula places no obligation on those indices.",
+        "correspondence": {
+          "conclusion": "The source equality subtracts two from the sum of the two positive divisor counts. The frozen equality adds two to the filtered cardinality, giving the same assertion because each divisor count is at least one.",
+          "correspondence": "Unfolding the count identifies a(n) with the filtered Finset cardinality. Natural division agrees with the mathematical floor for this nonnegative numerator and positive denominator. The two divisor finsets are finite and count precisely the positive divisors of n and n-1. The addition equality is algebraically equivalent to the source subtraction equality.",
+          "definitions": "Finset.Icc 2 n is the inclusive integer interval within the natural numbers. Its filter tests whether m-1 divides the natural quotient n*(m-1)/m, and card counts precisely those indices. Nat.divisors.card counts positive divisors of each positive argument.",
+          "hypotheses": "The only outer hypothesis is 2 ≤ n with n a natural number, equivalent to the source integer domain n≥2. Every counted m satisfies 2≤m≤n, so m and m-1 are positive. Both divisor arguments n and n-1 are positive.",
+          "reviewer": "site-review-dRod4yWAx5YdW-lpi7xwdP2-8MmT9a66uXW99EeGFfc",
+          "scope": "The reviewed obligation is the single FORMULA conjecture for every integer n≥2. The three COMMENTS statements explicitly introduced by Stechkin proves are reported results. The linked table and programs provide computed values and the referenced related sequences are context. Robert Israel and Ridouane Oudra retain their distinct credits.",
+          "source_statement": "OEIS A274010 NAME defines the Boris Stechkin count. The FORMULA entry dated 28 February 2020 signed by Ridouane Oudra asserts a(n)=tau(n)+tau(n-1)-2 for n>=2. The frozen English and accepted Chinese statements reproduce the count and the conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses standard Nat arithmetic, divisibility, Finset.Icc, filter, card and Nat.divisors. Its source correspondence relies on floor agreement for positive natural denominators and on positivity of the two divisor counts. The TrureTuring declaration supplies a proof after source admission.",
+        "domains": "The sequence has offset zero in the OEIS entry. The conjecture concerns natural indices from two onward. All admissible integer m are natural numbers, and the tau function is applied only to positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "41c3a07a8dfafa1669a160e2aa0bf302520e3ad09537f82eed6a485b90f95069",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90907954100358c547538e9e128a938bdd504be13067a70ae620e4021bd3fe04"
+        },
+        "nonvacuity": "The domain contains every integer from two upward, including n=2. Each divisor finset contains one, and the filtered interval is inhabited by m=2 for all n≥2 since its divisor is one. The target expresses a genuine universal numerical equality.",
+        "preparer": "site-publication-2946c29e9f83185ca344fd88334d1fd787b17c50",
+        "reviewer": "site-review-dRod4yWAx5YdW-lpi7xwdP2-8MmT9a66uXW99EeGFfc",
+        "source_sha256": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d",
+        "target_digest": "4c22825c138862596e6455c034d3ead6fc93823b23d322deadd1e5e488f9f0ed"
+      },
       "source": {
         "authors": [
           "Ridouane Oudra"
@@ -34,7 +58,7 @@
         "revision": "2946c29e9f83185ca344fd88334d1fd787b17c50",
         "sha256": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4c22825c138862596e6455c034d3ead6fc93823b23d322deadd1e5e488f9f0ed"
     }
   }

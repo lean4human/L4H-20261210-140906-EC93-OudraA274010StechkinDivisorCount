@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a(n)$ be the number of integers $m$ with $2\\le m\\le n$ such that $m-1$ divides $\\left\\lfloor \\frac{n(m-1)}{m}\\right\\rfloor$.",
+      "id": "count-definition",
+      "lean_fragment": "((Finset.Icc 2 n).filter (fun m => (m - 1) ∣ n * (m - 1) / m)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\tau(k)$ for the number of positive divisors of a positive integer $k$.",
+      "id": "divisor-function",
+      "lean_fragment": "n.divisors.card + (n - 1).divisors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 2$, $$a(n)=\\tau(n)+\\tau(n-1)-2.$$",
+      "id": "universal-formula",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    ((Finset.Icc 2 n).filter (fun m => (m - 1) ∣ n * (m - 1) / m)).card + 2 =\n      n.divisors.card + (n - 1).divisors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula ranges over integers $n\\ge 2$. Both arguments of $\\tau$ are positive.",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2946c29e9f83185ca344fd88334d1fd787b17c50",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition states the universal count identity in addition form for every natural number at least two. It encodes the closed interval, the floor quotient and the full divisor counts, with the subtraction by two represented by addition on the count side.",
+      "credit": "Robert Israel contributed OEIS A274010 on 6 June 2016. Ridouane Oudra signed the FORMULA conjecture on 28 February 2020. The fixed TrureTuring result is a later formal proof of that formula.",
+      "motivation": "The Boris Stechkin function counts indices satisfying a floor-divisibility condition. Oudra asks for an exact arithmetic formula in terms of the positive divisors of two consecutive integers.",
+      "statement": "For each nonnegative integer $n$, let $a(n)$ be the number of integers $m$ with $2\\le m\\le n$ such that $m-1$ divides $\\left\\lfloor \\frac{n(m-1)}{m}\\right\\rfloor$. Write $\\tau(k)$ for the number of positive divisors of a positive integer $k$. Prove that for every integer $n\\ge 2$, $$a(n)=\\tau(n)+\\tau(n-1)-2.$$",
+      "title": "Oudra’s divisor-count conjecture for the Boris Stechkin function (OEIS A274010)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对所有不小于二的自然数陈述计数恒等式。闭区间、向下取整及正约数计数均得到保留，原式的减二等价地移到计数一侧写成加二。",
+      "credit": "Robert Israel 于 2016 年 6 月 6 日贡献 OEIS A274010 条目。Ridouane Oudra 于 2020 年 2 月 28 日在 FORMULA 栏署名提出猜想。固定版本的 TrureTuring 声明是该公式的后续形式化证明。",
+      "motivation": "鲍里斯·斯捷奇金函数统计满足取整后整除条件的指标个数。Oudra 的猜想要求用两个相邻整数的正约数个数精确表示该函数。",
+      "statement": "对每个非负整数 $n$，令 $a(n)$ 为满足 $2\\le m\\le n$ 且 $m-1$ 整除 $\\left\\lfloor \\frac{n(m-1)}{m}\\right\\rfloor$ 的整数 $m$ 的个数。对正整数 $k$，记 $\\tau(k)$ 为 $k$ 的正约数个数。证明对每个整数 $n\\ge 2$ 都有 $$a(n)=\\tau(n)+\\tau(n-1)-2.$$",
+      "title": "Oudra 关于鲍里斯·斯捷奇金函数的约数个数公式猜想（OEIS A274010）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-140906-EC93-OudraA274010StechkinDivisorCount",
+  "review_scope": {
+    "boundary_cases": "The conjecture starts at n=2, when m=2 is the sole candidate and the quotient is one. The positive divisor counts are two and one, so the equation holds at that endpoint. For n=0 or n=1 the defining interval is empty and the formula places no obligation on those indices.",
+    "correspondence": {
+      "conclusion": "The source equality subtracts two from the sum of the two positive divisor counts. The frozen equality adds two to the filtered cardinality, giving the same assertion because each divisor count is at least one.",
+      "correspondence": "Unfolding the count identifies a(n) with the filtered Finset cardinality. Natural division agrees with the mathematical floor for this nonnegative numerator and positive denominator. The two divisor finsets are finite and count precisely the positive divisors of n and n-1. The addition equality is algebraically equivalent to the source subtraction equality.",
+      "definitions": "Finset.Icc 2 n is the inclusive integer interval within the natural numbers. Its filter tests whether m-1 divides the natural quotient n*(m-1)/m, and card counts precisely those indices. Nat.divisors.card counts positive divisors of each positive argument.",
+      "hypotheses": "The only outer hypothesis is 2 ≤ n with n a natural number, equivalent to the source integer domain n≥2. Every counted m satisfies 2≤m≤n, so m and m-1 are positive. Both divisor arguments n and n-1 are positive.",
+      "reviewer": "site-review-dRod4yWAx5YdW-lpi7xwdP2-8MmT9a66uXW99EeGFfc",
+      "scope": "The reviewed obligation is the single FORMULA conjecture for every integer n≥2. The three COMMENTS statements explicitly introduced by Stechkin proves are reported results. The linked table and programs provide computed values and the referenced related sequences are context. Robert Israel and Ridouane Oudra retain their distinct credits.",
+      "source_statement": "OEIS A274010 NAME defines the Boris Stechkin count. The FORMULA entry dated 28 February 2020 signed by Ridouane Oudra asserts a(n)=tau(n)+tau(n-1)-2 for n>=2. The frozen English and accepted Chinese statements reproduce the count and the conjecture."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses standard Nat arithmetic, divisibility, Finset.Icc, filter, card and Nat.divisors. Its source correspondence relies on floor agreement for positive natural denominators and on positivity of the two divisor counts. The TrureTuring declaration supplies a proof after source admission.",
+    "domains": "The sequence has offset zero in the OEIS entry. The conjecture concerns natural indices from two onward. All admissible integer m are natural numbers, and the tau function is applied only to positive natural numbers.",
+    "nonvacuity": "The domain contains every integer from two upward, including n=2. Each divisor finset contains one, and the filtered interval is inhabited by m=2 for all n≥2 since its divisor is one. The target expresses a genuine universal numerical equality.",
+    "preparer": "site-publication-2946c29e9f83185ca344fd88334d1fd787b17c50",
+    "reviewer": "site-review-dRod4yWAx5YdW-lpi7xwdP2-8MmT9a66uXW99EeGFfc",
+    "source_sha256": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d",
+    "target_digest": "4c22825c138862596e6455c034d3ead6fc93823b23d322deadd1e5e488f9f0ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ridouane Oudra"
+    ],
+    "locator": "A274010, FORMULA (%F), the conjecture signed by Ridouane Oudra on 28 February 2020. The sequence heading (%N) defines the Boris Stechkin function.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel contributed the OEIS entry in 2016. Ridouane Oudra posed the formula as a conjecture on 28 February 2020. TrureTuring’s cited Lean theorem proves the equivalent addition form for all natural numbers n ≥ 2.",
+    "revision": "2946c29e9f83185ca344fd88334d1fd787b17c50",
+    "sha256": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d"
+  },
+  "source_digest": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d",
+  "sources": {
+    "README.md": {
+      "sha256": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ((Finset.Icc 2 n).filter (fun m => (m - 1) ∣ n * (m - 1) / m)).card + 2 =\n      n.divisors.card + (n - 1).divisors.card\n",
+    "state": "preparing",
+    "target_digest": "4c22825c138862596e6455c034d3ead6fc93823b23d322deadd1e5e488f9f0ed"
+  },
+  "target_id": "proposition"
+}
