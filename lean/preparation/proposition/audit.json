@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 and n=1 the interval is empty. At n=2 the endpoint m=2 is included and its divisor equals one, as required by the source definition.",
+      "clause": "count-definition",
+      "conclusion": "The filtered cardinality is precisely a(n), since natural division by positive m gives floor(n(m-1)/m) and the divisor is m-1.",
+      "definitions": "Finset.Icc 2 n enumerates the closed interval exactly once. Filtering by the divisibility predicate and taking card gives the source counting function.",
+      "dependencies": "The definitions use standard Finset interval, filter, cardinality, natural multiplication, natural division and natural divisibility from Mathlib.",
+      "hypotheses": "The interval bounds guarantee m≥2 and m-1≥1. The denominator m is positive and the numerator n*(m-1) is nonnegative.",
+      "nonvacuity": "For every n≥2 the interval includes m=2 and the divisibility test succeeds because one divides every natural number.",
+      "quantifiers": "For each nonnegative integer n the count ranges over every integer m satisfying the closed interval 2≤m≤n, whose values are all natural numbers.",
+      "scope_and_credit": "This is the NAME definition of the Boris Stechkin function in Robert Israel’s OEIS A274010 entry, with zero-based indexing confirmed by OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2, n-1=1 and its positive divisor set is the singleton {1}. Both arguments of tau remain within its positive domain.",
+      "clause": "divisor-function",
+      "conclusion": "The sum n.divisors.card+(n-1).divisors.card represents tau(n)+tau(n-1) with the two consecutive integer arguments preserved.",
+      "definitions": "For positive k, Nat.divisors is the finite set of positive divisors of k. Taking its cardinality implements the number tau(k).",
+      "dependencies": "The target uses Mathlib Nat.divisors and Finset.card. The source supports the tau interpretation through the A000005 link description in COMMENTS.",
+      "hypotheses": "The universal lower bound n≥2 guarantees n>0 and n-1>0. Thus both uses of Nat.divisors have the required positive arguments.",
+      "nonvacuity": "Every positive integer has the divisor one, so each of the two divisor counts is at least one and the sum is at least two.",
+      "quantifiers": "The mathematical tau function is defined for positive integers k. Its two instances in the target are k=n and k=n-1 for every n≥2.",
+      "scope_and_credit": "The tau notation appears in Oudra’s FORMULA conjecture and the entry links A000005 with the definition as the number of divisors of n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes n=2, where the cardinality is one and the divisor-count sum is three. The source formula begins at the same index.",
+      "clause": "universal-formula",
+      "conclusion": "The target equality is a(n)+2=tau(n)+tau(n-1), equivalent to a(n)=tau(n)+tau(n-1)-2 since the divisor counts sum to at least two.",
+      "definitions": "The left cardinality is the NAME count and the two cardinalities on the right are the positive divisor counts of n and n-1.",
+      "dependencies": "The correspondence follows from the definitions of natural quotient, finite cardinality and positive divisors, with ordinary arithmetic of a sum at least two.",
+      "hypotheses": "The target requires exactly n≥2. Positivity of the divisor arguments and the interval denominator follows from this bound and the filter range.",
+      "nonvacuity": "The proposition ranges over the unbounded set of natural integers at least two. It compares explicit finite counts for each such index.",
+      "quantifiers": "The target binds every natural n and assumes 2≤n. The source asks for every integer n≥2, which is exactly the same set of indices.",
+      "scope_and_credit": "This is the full Oudra conjecture signed 28 February 2020 in A274010 FORMULA. The cited TrureTuring result has the same universal proof direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admissible n is two, giving positive arguments two and one. Indices zero and one fall outside the premise.",
+      "clause": "positive-domain",
+      "conclusion": "The frozen target expresses the formula throughout the stated integer domain, where tau is defined on both n and n-1.",
+      "definitions": "Natural numbers realize the nonnegative integer indices. The predecessor n-1 is ordinary integer subtraction on the permitted domain.",
+      "dependencies": "Standard natural number order and subtraction guarantee positivity and ensure that Nat subtraction at n-1 agrees with the source integer subtraction.",
+      "hypotheses": "Explicit hypothesis 2≤n entails n≥1 and n-1≥1. No independent extra positivity condition on the divisor arguments is necessary.",
+      "nonvacuity": "The premise holds for n=2 and every greater natural number. In all those cases both positive divisor sets contain one.",
+      "quantifiers": "The outer universal quantifier is over natural numbers n, and exactly those with n≥2 are subject to the equality.",
+      "scope_and_credit": "The lower bound n>=2 appears verbatim in Oudra’s FORMULA conjecture. The positivity note in the frozen manuscript makes its divisor domain explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90907954100358c547538e9e128a938bdd504be13067a70ae620e4021bd3fe04",
+  "repository": "lean4human/L4H-20261210-140906-EC93-OudraA274010StechkinDivisorCount",
+  "reviewer_operation": "site-review-dRod4yWAx5YdW-lpi7xwdP2-8MmT9a66uXW99EeGFfc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the whole single conjecture in A274010 FORMULA and the sequence definition in NAME. The count clause covers the interval, integer index, floor and divisibility relation. The divisor clause covers both positive divisor counts. The domain and formula clauses cover the precise universal bound and equality. The comments introduced by Stechkin proves are previously reported results with their own separate mathematical content. The example, code, table and cross-references provide context for the sequence. No additional independent open subquestion is posed in this fixed OEIS entry. The dated conjecture is credited to Ridouane Oudra, the entry to Robert Israel, and the equivalent fixed Lean result to TrureTuring.",
+  "source_digest": "8b7938aeb065de1bf2319f1ffe209fe2d0afead1d065261aa1dd1820e4e0940d",
+  "target_id": "proposition"
+}
